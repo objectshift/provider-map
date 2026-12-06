@@ -1,24 +1,28 @@
 {
-  "name": "QuickScan",
-  "version": 1,
-  "profile": "fast",
-  "description": "Fast multi-source search with smaller result windows.",
+  "name": "Standard",
+  "version": 2,
+  "profile": "standard",
+  "description": "Multi-source search: Torrentio, MediaFusion, Meteor and StremThru.",
   "scrapers": [
     {
       "name": "Torrentio",
+      "type": "json_imdb",
+      "imdbType": "tv",
       "itemType": "info_hash",
       "infoHashTargetKey": "infoHash",
       "jsonResultsKey": "streams",
       "torrentNameTargetKey": "title",
-      "sizePattern": "\\s*([\\d.]+)\\s*(GB|MB)",
+      "sizePattern": "💾\\s*([\\d.]+)\\s*(GB|MB)",
       "searchPattern": {
         "movie": "movie/%imdbId",
         "tv": "series/%imdbId:%season:%episode"
       },
-      "url": "https://torrentio.strem.fun/sort=qualitysize|limit=20/stream/%searchPattern.json"
+      "url": "https://torrentio.strem.fun/sort=qualitysize/stream/%searchPattern.json"
     },
     {
-      "name": "MediaFusion",
+      "name": "Mediafusion",
+      "type": "json_imdb",
+      "imdbType": "movie",
       "itemType": "info_hash",
       "infoHashTargetKey": "infoHash",
       "jsonResultsKey": "streams",
@@ -28,10 +32,12 @@
         "movie": "movie/%imdbId",
         "tv": "series/%imdbId:%season:%episode"
       },
-      "url": "https://mediafusionfortheweebs.midnightignite.me/D-qs8pzuJZdgX8oS6elXXoOUls0tWDhs6gW_a3XU4k65rSDaSXQG3GJOLp5QJ7hp70C7Bmb2Etj8mlagNoQLlQ9-SGBiC_gnM7VLgrHYuRsffaWas8zn0pe7ZhBB0xiOHcdF2f3kALlJ8R5fhpsGqXtPx1y2wnXnGqI6_QxkSWRd7cP_kk0JySU212N5R1kvbJhCv_ST001XWJvQwUvqV3mQ/stream/%searchPattern.json"
+      "url": "https://mediafusionfortheweebs.midnightignite.me/D-JPpZFd2i8K8NFjTEDOFoYYZKfxv0RyIaBXdhVYa9m-ekkXhqkWB4WsahDS15AFA86fjwu7H2tB1wkkRpE-e17SJIhlmj_HX2-sPV0lC_2hg8XDANf_u4AHq1O-VS-C9ViZJWdm8dTGd4nsrFAVm0IjkAC2-M6YGZ2GPbG7nvklg/stream/%searchPattern.json"
     },
     {
-      "name": "StremThru",
+      "name": "Meteor",
+      "type": "json_imdb",
+      "imdbType": "movie",
       "itemType": "info_hash",
       "infoHashTargetKey": "infoHash",
       "jsonResultsKey": "streams",
@@ -41,7 +47,22 @@
         "movie": "movie/%imdbId",
         "tv": "series/%imdbId:%season:%episode"
       },
-      "url": "https://stremthru.13377001.xyz/stremio/torz/eyJpbmRleGVycyI6bnVsbCwic3RvcmVzIjpbeyJjIjoicDJwIiwidCI6IiJ9XSwiZmlsdGVyIjoiR3JvdXAgIT0gXCJYWFhcIiAmJiBTZWVkZXJzID49IDEifQ/stream/%searchPattern.json"
+      "url": "https://meteorfortheweebs.midnightignite.me/eyJjYWNoZWRPbmx5Ijp0cnVlLCJza2lwUmVsZWFzZUZpbHRlciI6dHJ1ZSwicmVtb3ZlVHJhc2giOmZhbHNlLCJyZW1vdmVTYW1wbGVzIjpmYWxzZSwiYWxsb3dBZHVsdCI6ZmFsc2UsImV4Y2x1ZGUzRCI6ZmFsc2UsImVuYWJsZVNlYURleCI6ZmFsc2UsInNob3dZb3VyTWVkaWEiOmZhbHNlLCJ5b3VyTWVkaWFMZWdhY3lNb2RlIjpmYWxzZSwibWluU2VlZGVycyI6MCwibWF4UmVzdWx0cyI6MCwibWF4UGVyUmVzb2x1dGlvbiI6MCwicmVzb2x1dGlvbnMiOltdLCJleGNsdWRlZFJlc29sdXRpb25zIjpbIjQ4MHAiXSwicHJlZmVycmVkTGFuZ3MiOlsiZW4iLCJtdWx0aSJdLCJsYW5ndWFnZXMiOltdLCJleGNsdWRlZExhbmdzIjpbInJ1Il0sInJlc3VsdEZvcm1hdCI6WyJ0aXRsZSIsInF1YWxpdHkiLCJzaXplIiwiYXVkaW8iXSwibGFuZ3VhZ2VGb3JtYXQiOiJmbGFncyIsInNvcnRPcmRlciI6WyJ5b3VybWVkaWEiLCJjYWNoZWQiLCJyZXNvbHV0aW9uIiwicXVhbGl0eSIsInNjb3JlIiwiaGRyIiwic2VhZGV4IiwibGFuZ3VhZ2UiLCJjb2RlYyIsInNpemUiLCJzZWVkZXJzIiwicGFjayJdLCJhbGxvd1AyUCI6dHJ1ZSwiZXhjbHVkZWRTb3VyY2VzIjpbXX0/stream/%searchPattern.json"
+    },
+    {
+      "name": "Stremthru",
+      "type": "json_imdb",
+      "imdbType": "movie",
+      "itemType": "info_hash",
+      "infoHashTargetKey": "infoHash",
+      "jsonResultsKey": "streams",
+      "torrentNameTargetKey": "behaviorHints.filename",
+      "sizeAttr": "behaviorHints.videoSize",
+      "searchPattern": {
+        "movie": "movie/%imdbId",
+        "tv": "series/%imdbId:%season:%episode"
+      },
+      "url": "https://stremthru.13377001.xyz/stremio/torz/eyJpbmRleGVycyI6bnVsbCwic3RvcmVzIjpbeyJjIjoicDJwIiwidCI6IiJ9XSwiZmlsdGVyIjoiR3JvdXAgIT0gXCJYWFhcIiJ9/stream/%searchPattern.json"
     }
   ]
 }

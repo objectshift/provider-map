@@ -2,18 +2,11 @@
   "version": 1,
   "packages": [
     {
-      "id": "quickscan",
-      "name": "QuickScan",
-      "profile": "fast",
-      "description": "Fast multi-source search with smaller result windows.",
-      "url": "https://raw.githubusercontent.com/objectshift/provider-map/main/packages/quickscan.json"
-    },
-    {
-      "id": "deepscan",
-      "name": "DeepScan",
-      "profile": "expanded",
-      "description": "Broader multi-source search with larger result windows.",
-      "url": "https://raw.githubusercontent.com/objectshift/provider-map/main/packages/deepscan.json"
+      "id": "standard",
+      "name": "Standard",
+      "profile": "standard",
+      "description": "Multi-source search: Torrentio, MediaFusion, Meteor and StremThru.",
+      "url": "https://raw.githubusercontent.com/objectshift/provider-map/main/packages/standard.json"
     },
     {
       "id": "spanish",
